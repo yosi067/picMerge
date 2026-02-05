@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圖片合併工具 - PicMaker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖼️ 圖片合併工具</h1>
+            <p class="subtitle">快速將多張圖片合併成一張</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 控制面板 -->
+            <div class="control-panel">
+                <div class="control-group">
+                    <label>排列方式</label>
+                    <div class="layout-options">
+                        <button class="layout-btn active" data-layout="horizontal" title="水平排列">
+                            <span class="layout-icon">▢ ▢ ▢</span>
+                            <span>水平</span>
+                        </button>
+                        <button class="layout-btn" data-layout="vertical" title="垂直排列">
+                            <span class="layout-icon">▢<br>▢<br>▢</span>
+                            <span>垂直</span>
+                        </button>
+                        <button class="layout-btn" data-layout="grid" title="網格排列">
+                            <span class="layout-icon">▢ ▢<br>▢ ▢</span>
+                            <span>網格</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-group" id="grid-cols-group" style="display: none;">
+                    <label for="grid-cols">網格欄數</label>
+                    <input type="number" id="grid-cols" min="2" max="10" value="2">
+                </div>
+
+                <div class="control-group">
+                    <label for="gap">圖片間距 (px)</label>
+                    <input type="range" id="gap" min="0" max="50" value="10">
+                    <span id="gap-value">10</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="bg-color">背景顏色</label>
+                    <input type="color" id="bg-color" value="#ffffff">
+                </div>
+
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="resize-mode" checked>
+                        統一圖片大小
+                    </label>
+                </div>
+
+                <div class="control-group" id="size-group">
+                    <label for="target-size">目標尺寸 (px)</label>
+                    <input type="number" id="target-size" min="50" max="2000" value="300">
+                </div>
+
+                <div class="control-group">
+                    <label for="output-format">輸出格式</label>
+                    <select id="output-format">
+                        <option value="png">PNG (無損)</option>
+                        <option value="jpeg">JPEG (較小)</option>
+                        <option value="webp">WebP (推薦)</option>
+                    </select>
+                </div>
+
+                <div class="control-group" id="quality-group" style="display: none;">
+                    <label for="quality">圖片品質</label>
+                    <input type="range" id="quality" min="0.1" max="1" step="0.1" value="0.9">
+                    <span id="quality-value">90%</span>
+                </div>
+            </div>
+
+            <!-- 上傳區域 -->
+            <div class="upload-section">
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-content">
+                        <span class="upload-icon">📁</span>
+                        <p>拖拽圖片到這裡</p>
+                        <p class="upload-hint">或點擊選擇圖片</p>
+                        <input type="file" id="file-input" multiple accept="image/*" hidden>
+                    </div>
+                </div>
+
+                <!-- 圖片列表 -->
+                <div class="image-list" id="image-list">
+                    <p class="empty-hint">尚未上傳圖片</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="clear-btn" disabled>清除全部</button>
+                    <button class="btn btn-primary" id="merge-btn" disabled>合併圖片</button>
+                </div>
+            </div>
+
+            <!-- 預覽區域 -->
+            <div class="preview-section">
+                <h2>預覽</h2>
+                <div class="preview-container" id="preview-container">
+                    <canvas id="preview-canvas"></canvas>
+                    <p class="preview-hint" id="preview-hint">上傳圖片後顯示預覽</p>
+                </div>
+                <div class="download-section" id="download-section" style="display: none;">
+                    <button class="btn btn-success" id="download-btn">💾 下載合併圖片</button>
+                    <p class="file-info" id="file-info"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
